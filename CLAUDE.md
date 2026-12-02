@@ -86,6 +86,21 @@ Internal links are written literally as `[[<person>/<Name>.md]]` and
 - No photos.
 - Extraction takes minutes for several hundred contacts; this is AppleScript, not a bug.
 
+## Pipeline (GitHub Actions)
+
+An issue or comment by `finestream` that mentions `@claude` starts `claude.yml`:
+Claude works on a `claude/` branch and opens the pull request with `Refs #n`
+(never a closing keyword, so the issue stays open). Every pull request gets two
+required checks (ruleset `main (agents)`): `test` (`.github/workflows/test.yml`:
+compile, then export `test_fixture.vcf`) and `claude-review`, which fails on a
+blocking finding. `pipeline.yml` runs after them: both green, it squash-merges
+and sets the `Refs` issues to the status *Hand-over*; a failure on a `claude/`
+branch goes back to Claude on the same branch, at most 3 rounds, then the label
+`needs-person` and one comment.
+
+**No version bump and no tag in a change** unless `finestream` asks for a
+release; the review treats one as blocking.
+
 ## Conventions
 
 - Never run the real export against the user's address book without
