@@ -171,6 +171,16 @@ each contact on its number.
   address book, since AppleScript talks to Contacts.app one property at a
   time per contact.
 
+## Development
+
+The `test` check compiles the script and exports `test_fixture.vcf` to a
+temporary directory. To run the same steps locally:
+
+```sh
+python3 -m py_compile export_contacts.py
+python3 export_contacts.py --localspace "$(mktemp -d)" --vcf test_fixture.vcf -v
+```
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
