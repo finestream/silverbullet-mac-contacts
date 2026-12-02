@@ -1,0 +1,31 @@
+name: Test
+
+# The required check `test` (ruleset "main (agents)").
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile
+        run: python3 -m py_compile export_contacts.py
+
+      - name: Export the test fixture
+        run: |
+          python3 export_contacts.py --localspace "$RUNNER_TEMP/space" --vcf test_fixture.vcf -v
+          find "$RUNNER_TEMP/space" -name '*.md' | sort
+          test -n "$(find "$RUNNER_TEMP/space" -name '*.md')"
